@@ -1,0 +1,46 @@
+int sensorPin = A0; // LM35 output connected to A0 (TMP36)
+int ledPin = 13;    // LED connected to pin 13
+float temperature;  // variable to store temperature
+
+void setup() {
+  Serial.begin(9600); // Start Serial Monitor
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  int reading = analogRead(sensorPin); // read sensor value
+  
+  // convert to Celsius
+  temperature = (reading * 5.0 * 100.0) / 1024; 
+  
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" *C");
+
+  // Notification if temperature > 30 C
+  if (temperature > 30) {
+    digitalWrite(ledPin, HIGH); // Turn ON LED
+    Serial.println("A High Temperature!");
+  } else {
+    digitalWrite(ledPin, LOW); // Turn OFF LED
+  }
+  delay(1000); // read every second
+}
+
+
+
+
+
+Components:
+-  Arduino Uno R3 
+-  LM35 or TMP36 Temperature Sensor 
+-  1 LED 
+-  1 Resistor (220 ohm) 
+-  Breadboard and wires 
+
+Connections:
+-  Sensor VCC -> Arduino 5V 
+-  Sensor GND -> Arduino GND 
+-  Sensor OUT -> Arduino Analog Pin A0 
+-  LED Anode (+) -> Arduino Digital Pin 13 (connect through 220 ohm resistor) 
+-  LED Cathode (-) -> Arduino GND 
